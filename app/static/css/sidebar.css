@@ -1,0 +1,33 @@
+.fo-sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0;
+    width: 72px; background: #fff; border-right: 1px solid #eef0f4;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 16px 0; z-index: 1000;
+}
+.fo-logo { font-size: 24px; color: #1a73ff; margin-bottom: 22px; }
+.fo-nav { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.fo-bottom { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+.fo-link {
+    width: 40px; height: 40px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; color: #8a93a6; text-decoration: none; transition: .15s;
+}
+.fo-link:hover { background: #f1f4f9; }
+.fo-link.active { background: #1a73ff; color: #fff; }
+.fo-link.c-blue { color: #1a73ff; }
+.fo-link.c-yellow { color: #f5b301; }
+.fo-link.c-red { color: #ff6b3d; }
+.fo-link.c-pink { color: #ef5da8; }
+
+.fo-avatar {
+    position: relative; width: 38px; height: 38px; border-radius: 50%;
+    background: #e8f0ff; color: #1a73ff; font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+}
+.fo-dot {
+    position: absolute; right: 0; bottom: 0; width: 10px; height: 10px;
+    border-radius: 50%; background: #22c55e; border: 2px solid #fff;
+}
+
+.fo-main { margin-left: 72px !important; flex: 1; min-width: 0; }

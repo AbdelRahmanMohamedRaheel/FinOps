@@ -1,4 +1,5 @@
 from flask import Flask, render_template
+from flask_login import login_required
 from app.config import Config
 from app.extensions import db, migrate, login_manager
 
@@ -10,10 +11,14 @@ def create_app():
     db.init_app(app)
     migrate.init_app(app, db)
     login_manager.init_app(app)
+    login_manager.login_view = "auth.login"
 
     from app import models  # noqa: F401
+    from app.auth import auth_bp
+    app.register_blueprint(auth_bp)
 
     @app.route("/")
+    @login_required
     def index():
         return render_template("index.html")
 
@@ -26,6 +31,6 @@ def create_app():
             if not exists:
                 db.session.add(Category(name=name))
         db.session.commit()
-        print("Default categories are ready")    
+        print("Default categories are ready")
 
     return app
