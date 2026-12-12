@@ -1,5 +1,6 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, jsonify
 from flask_login import login_required
+from sqlalchemy import text
 from app.config import Config
 from app.extensions import db, migrate, login_manager
 
@@ -21,6 +22,15 @@ def create_app():
     @login_required
     def index():
         return render_template("index.html")
+
+    @app.route("/health")
+    def health():
+        try:
+            db.session.execute(text("SELECT 1"))
+            return jsonify(status="ok", database="up"), 200
+        except Exception:
+            db.session.rollback()
+            return jsonify(status="error", database="down"), 503
 
     @app.cli.command("seed")
     def seed():
