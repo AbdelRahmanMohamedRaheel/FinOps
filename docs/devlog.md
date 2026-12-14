@@ -34,5 +34,30 @@ dashboard UI with Flask and Bootstrap.
 
 
 
+
+
 # Date 12/12/2026
 ### completed 
+- Finished the login system and tested it in the browser: registration, login and logout work, and the dashboard is only visible to logged-in users.
+
+- Redesigned the sidebar to match the new design: narrow bar with icons only, and the active page highlighted.
+  - Fixed it step by step: the style file wasn't created, then it wasn't linked in the page, then the page content was hidden under the bar.
+
+- Added a health check page (`/health`). It tells us whether the app and the database are working.
+  - Tested it by stopping the database on purpose: it reported "down", and went back to "ok" after starting the database again.
+
+- Learned how to list every page the app knows about (`flask --app run routes`). It helps find out why a page shows "404 Not Found".
+
+### Things to Remember
+- The database container has to be started manually after restarting the computer, unless we set a restart policy.
+- The health page checks the database, so it fits the "ready" check in Kubernetes. A separate lighter page will be needed for the "alive" check.
+
+### Still Missing
+- The add-transaction page is explained but not built yet.
+- Tests, `.env.example` and the README
+
+
+
+
+# Date 14/12/2026
+

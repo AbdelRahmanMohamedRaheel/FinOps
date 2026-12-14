@@ -12,6 +12,12 @@ def health():
         return jsonify(status="ok", database="up"), 200
     except Exception:
         db.session.rollback()
-        return jsonify(status="error", database="down"), 503    
-
+        return jsonify(status="error", database="down"), 503
+            
+@tx_bp.route("/transactions/add", methods=["POST"])
+@login_required
+def add_transaction():
+    tx_type = request.form.get("type")
+    description = request.form.get("description", "").strip()
+    category_id = request.form.get("category_id", type=int)
     return app        
