@@ -74,3 +74,31 @@ dashboard UI with Flask and Bootstrap.
 ### Still Missing
 - Tests (pytest) and the checks for the CI pipeline.
 - Pushing the project to GitHub and inviting Ziad Nasser(Backend).
+
+
+
+
+
+
+
+## Date 18/12/2026
+
+### Completed
+- Fixed `requirements.txt`. It contained Ubuntu system packages (and mysql-connector), so `pip install` failed on a clean machine. I rebuilt it from a clean virtual environment with only the project's libraries.
+- Learned the full branch workflow by doing it: create a branch, commit, push, open a Pull Request, merge. Did it twice (PR #1 and PR #2).
+- Added a Dockerfile for the Flask app and installed Gunicorn, a production-grade web server that replaces Flask's built-in development server.
+- Filled `.dockerignore` so `.env`, `.git` and `venv/` never get copied into the image. This matters because the image will be published later.
+- Built the image (`finops:latest`, 173MB) and ran it as a container. Gunicorn started correctly.
+- Found a problem: `/health` returned 503 even though the database was running. Cause: inside a container, `localhost` means the container itself, not my computer, so the app could not find the database.
+- Wrote `docker-compose.yml` with two services, `db` and `web`. The app reaches the database by its service name (`db`) instead of `localhost`. The file syntax was checked and is valid.
+
+### Things to Remember
+- Each container has its own network. `localhost` inside a container points to itself.
+- Docker caches layers, so `requirements.txt` is copied before the code. Code changes then don't reinstall the libraries.
+- `latest` is just a name, not "the newest version". Real deployments use specific tags.
+- Always activate the virtual environment before pip freeze otherwise system packages end up in  requirements.txt
+
+### Still Missing
+- Run and test Docker Compose 
+- Merge the compose branch with a Pull Request.
+- Tests (pytest) then the CI pipeline.
