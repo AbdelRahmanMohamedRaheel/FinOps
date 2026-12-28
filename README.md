@@ -2,30 +2,21 @@
 
 Personal finance tracker built with Flask and PostgreSQL.
 
-## Run locally
+## Run with Docker Compose
 
-1. Create a virtual environment and install dependencies:
-   python3 -m venv venv
-   source venv/bin/activate
-   pip install -r requirements.txt
+1. Create your `.env` file:
    
+   cp .env.example .env
 
-2. Start PostgreSQL in a container (choose your own password):
-   docker run --name finops-db \
-     -e POSTGRES_USER=finops \
-     -e POSTGRES_PASSWORD=<your-password> \
-     -e POSTGRES_DB=finops \
-     -p 5432:5432 \
-     -v finops_pgdata:/var/lib/postgresql/data \
-     -d postgres:16
+   Then set POSTGRES_PASSWORD and SECRET_KEY to your own values.
 
-3. Copy `.env.example` to `.env` and set the same password in `DATABASE_URL`.
-
-4. Create the tables and default categories:
+2. Start the app and the database:
    
-   flask --app run db upgrade
-   flask --app run seed
+   docker compose up -d --build
    
-5. Run the app:
-   python run.py
+3. Create the tables and the default categories (first run only):
    
+   docker compose exec web flask --app run db upgrade
+   docker compose exec web flask --app run seed
+   
+4. Open http://localhost:5000
