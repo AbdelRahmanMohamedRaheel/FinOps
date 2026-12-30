@@ -84,21 +84,56 @@ dashboard UI with Flask and Bootstrap.
 ## Date 18/12/2026
 
 ### Completed
-- Fixed `requirements.txt`. It contained Ubuntu system packages (and mysql-connector), so `pip install` failed on a clean machine. I rebuilt it from a clean virtual environment with only the project's libraries.
+- Fixed requirements.txt. It contained Ubuntu system packages (and mysql-connector), so pip install failed on a clean machine. I rebuilt it from a clean virtual environment with only the project's libraries.
 - Learned the full branch workflow by doing it: create a branch, commit, push, open a Pull Request, merge. Did it twice (PR #1 and PR #2).
 - Added a Dockerfile for the Flask app and installed Gunicorn, a production-grade web server that replaces Flask's built-in development server.
-- Filled `.dockerignore` so `.env`, `.git` and `venv/` never get copied into the image. This matters because the image will be published later.
-- Built the image (`finops:latest`, 173MB) and ran it as a container. Gunicorn started correctly.
-- Found a problem: `/health` returned 503 even though the database was running. Cause: inside a container, `localhost` means the container itself, not my computer, so the app could not find the database.
-- Wrote `docker-compose.yml` with two services, `db` and `web`. The app reaches the database by its service name (`db`) instead of `localhost`. The file syntax was checked and is valid.
+- Filled .dockerignore so .env, .git and venv/ never get copied into the image. This matters because the image will be published later.
+- Built the image (finops:latest, 173MB) and ran it as a container. Gunicorn started correctly.
+- Found a problem: /health returned 503 even though the database was running. Cause: inside a container, localhost means the container itself, not my computer, so the app could not find the database.
+- Wrote docker-compose.yml with two services, db and web. The app reaches the database by its service name (db) instead of localhost. The file syntax was checked and is valid.
 
 ### Things to Remember
-- Each container has its own network. `localhost` inside a container points to itself.
-- Docker caches layers, so `requirements.txt` is copied before the code. Code changes then don't reinstall the libraries.
-- `latest` is just a name, not "the newest version". Real deployments use specific tags.
+- Each container has its own network. localhost inside a container points to itself.
+- Docker caches layers so requirements.txt is copied before the code. Code changes then don't reinstall the libraries.
+- latest is just a name, not "the newest version". Real deployments use specific tags.
 - Always activate the virtual environment before pip freeze otherwise system packages end up in  requirements.txt
 
-### Still Missing
-- Run and test Docker Compose 
-- Merge the compose branch with a Pull Request.
-- Tests (pytest) then the CI pipeline.
+
+
+
+
+
+## Date 26/12/2026
+
+### Completed
+- Ran the app and the database together with Docker Compose. /health returned 200 after the app started using the database service name (db) instead of localhost.
+- Hit a Compose warning: a volume named finops_pgdata already existed because I had created it by hand earlier. I renamed the Compose volume to db_data so Compose owns its own storage.
+- Created the tables with db upgrade and added the default categories with seed, both run inside the app container.
+- Started a troubleshooting log and wrote the first case (the 503 error, its cause and its fix).
+
+### Things to Remember
+- A new database on a new volume starts empty. /health still returns 200 because it only runs SELECT 1, but pages that read tables fail until the migrations run.
+
+
+
+
+
+
+## Date 28/12/2026
+### Completed
+- Merged the Docker Compose work into main with Pull Request #3.
+- Updated the README so the project runs with docker compose up.
+- Practiced the Git flow on real work: status, diff, staging, commit, push, Pull Request and merge.
+- Drew the architecture of the stack: browser, Gunicorn, Flask, PostgreSQL, volume, .env and Dockerfile.
+
+### Things to Remember
+- gh pr create only opens the Pull Request. Merging is a separate command.
+- A volume is a folder managed by Docker outside the container, which is why the data survives when the container is deleted.
+
+
+
+
+
+## Date 30/12/2026
+### Completed
+
