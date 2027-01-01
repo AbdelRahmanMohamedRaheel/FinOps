@@ -136,4 +136,13 @@ dashboard UI with Flask and Bootstrap.
 
 ## Date 30/12/2026
 ### Completed
+- Added 3 pytest tests: health check, login page, and redirect for logged-out visitors. They run against a real PostgreSQL, like production.
+- Split dependencies: `requirements.txt` for the app and `requirements-dev.txt` for test tools, so test tools don't end up in the production image.
+- Added `docker-compose.override.yml` to open the database port for my own machine only (`127.0.0.1`), so tests can reach it.
+- Merged it with a Pull Request.
+
+### Decisions
+- Ziad my friend is working on a `feat/fastapi` branch. I keep working on Flask and leave his branch alone until he merges it. After that, the Dockerfile and the tests will need an update and now i'll do CI pipeline with GitHub Actions
+
+
 
